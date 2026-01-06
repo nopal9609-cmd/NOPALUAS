@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberCity - Contact</title>
+
+<style>
+/* ...style lo sebelumnya tetap... */
+
+/* === TERMINAL FIX === */
+.terminal-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: #00ff00aa;
+    overflow-y: auto;        /* penting supaya scroll */
+    overflow-x: hidden;
+    padding: 5px 10px;
+    box-sizing: border-box;
+    white-space: pre-wrap;
+}
+
+#terminalText {
+    margin: 0;
+}
+/* === BODY CYBERPUNK CRIMINAL + DRAGON BG === */
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    color:#f0f0f0;
+    min-height:100vh;
+    background:
+        url("dragonpurple.png") center/cover no-repeat,
+        radial-gradient(circle at 15% 20%, rgba(255,0,128,0.2), transparent 50%),
+        radial-gradient(circle at 85% 15%, rgba(255,255,0,0.15), transparent 50%),
+        radial-gradient(circle at 50% 85%, rgba(180,0,255,0.15), transparent 50%),
+        linear-gradient(180deg,#0b0c0f,#100d14,#170f28,#0b0c0f);
+    background-attachment: fixed;
+    overflow-x:hidden;
+}
+
+/* === DARK OVERLAY SUPAYA BACKGROUND GAK NGALAHIN TEKS === */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:rgba(10,0,30,0.55);
+    backdrop-filter: blur(3px);
+    z-index:0;
+}
+
+/* === LAYER PETIR === */
+.lightning-layer{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+    mix-blend-mode: screen;
+    opacity:0;
+    animation: lightningFlash 0.25s infinite;
+    animation-play-state: paused;
+}
+body.loaded .lightning-layer{
+    animation-play-state: running;
+}
+.lightning{
+    position:absolute;
+    width:3px;
+    height:130px;
+    background: linear-gradient(180deg,#fff,#e600ff,#fff);
+    box-shadow:0 0 25px #fff,0 0 40px #ff00ff;
+    opacity:.9;
+    border-radius:5px;
+}
+.lightning:nth-child(1){ left:20%; top:10%; transform:rotate(-6deg); }
+.lightning:nth-child(2){ left:60%; top:25%; transform:rotate(7deg); }
+.lightning:nth-child(3){ left:40%; top:55%; transform:rotate(-4deg); }
+@keyframes lightningFlash{
+    0%,100%{ opacity:0; }
+    5%{ opacity:1; }
+    8%{ opacity:.2; }
+    10%{ opacity:1; }
+    14%{ opacity:0; }
+}
+
+/* === NEON PARTICLES === */
+.neon-dust{
+    position:fixed;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    filter:blur(1px);
+    animation:floating 5s infinite linear;
+    opacity:.9;
+    background:#ff00ff;
+    z-index:2;
+}
+.neon-dust:nth-child(2){ left:60%; top:20%; animation-duration:6s; background:#ff66ff;}
+.neon-dust:nth-child(3){ left:30%; top:50%; animation-duration:7s; background:#ff0099;}
+.neon-dust:nth-child(4){ left:80%; top:40%; animation-duration:5s; background:#e600ff;}
+.neon-dust:nth-child(5){ left:10%; top:70%; animation-duration:8s; background:#ff33cc;}
+@keyframes floating{
+    0%{ transform:translate(0px,0px) rotate(0deg);}
+    25%{ transform:translate(5px,-10px) rotate(10deg);}
+    50%{ transform:translate(-5px,5px) rotate(-5deg);}
+    75%{ transform:translate(3px,-5px) rotate(2deg);}
+    100%{ transform:translate(0px,0px) rotate(0deg);}
+}
+
+/* === HEADER === */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 50px;
+    background:rgba(40,0,60,0.6);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid rgba(255,0,150,0.7);
+    position:sticky;
+    top:0;
+    z-index:5;
+    transition: all 0.3s ease;
+}
+header.scrolled{
+    background:rgba(120,0,255,0.75);
+    box-shadow: 0 0 15px rgba(255,0,200,0.6), 0 0 30px rgba(255,0,255,0.5);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    letter-spacing:2px;
+    color:#ff4dff;
+    text-shadow:0 0 12px #ff4dff,0 0 30px rgba(255,0,255,.6);
+}
+
+/* NAV NEON */
+nav a{
+    color:white;
+    margin-left:25px;
+    text-decoration:none;
+    font-size:14px;
+    transition:.25s;
+}
+nav a:hover{
+    color:#ff00ff;
+    text-shadow:0 0 10px #ff00ff,0 0 22px #ff55ff;
+}
+
+/* === H1 GLITCH === */
+h1{
+    position:relative;
+    color:#ff29ff;
+    font-size:36px;
+    text-align:center;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    margin-bottom:15px;
+    text-shadow:0 0 12px #ff29ff,0 0 25px rgba(255,0,255,.5);
+}
+h1::before, h1::after{
+    content:attr(data-text);
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    overflow:hidden;
+}
+h1::before{
+    left:2px;
+    text-shadow: -2px 0 #ff00ff;
+    clip: rect(0,900px,50px,0);
+    animation: glitchTop 2s infinite linear alternate-reverse;
+}
+h1::after{
+    left:-2px;
+    text-shadow: 2px 0 #00ffff;
+    clip: rect(30px,900px,80px,0);
+    animation: glitchBottom 1.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitchTop{
+    0%{ clip:rect(0,900px,40px,0);}
+    50%{ clip:rect(5px,900px,35px,0);}
+    100%{ clip:rect(0,900px,40px,0);}
+}
+@keyframes glitchBottom{
+    0%{ clip:rect(30px,900px,80px,0);}
+    50%{ clip:rect(35px,900px,75px,0);}
+    100%{ clip:rect(30px,900px,80px,0);}
+}
+
+/* === FORM CONTAINER === */
+.container {
+    position: relative; /* penting supaya terminal absolute mengacu ke container */
+    overflow: hidden;
+}
+
+.terminal-layer {
+    position: absolute;
+    inset: 0; /* menutupi seluruh container */
+    pointer-events: none;
+    z-index: 1; /* di bawah form dan heading */
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: #00ff00aa;
+    overflow: hidden;
+    white-space: pre-wrap;
+}
+
+#terminalText {
+    position: absolute;
+    bottom: 0;
+    animation: scrollTerminal 15s linear infinite;
+}
+
+/* scroll terminal */
+@keyframes scrollTerminal {
+    0% { bottom: -100%; }
+    100% { bottom: 100%; }
+}
+
+/* biar form tetap di atas */
+.container h1,
+.container p,
+.container form,
+.container #thanks {
+    position: relative;
+    z-index: 2;
+}
+
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:40px 20px;
+    background:rgba(30,0,60,0.25);
+    border-radius:14px;
+    border:1px solid rgba(255,0,200,0.4);
+    z-index:3;
+    position:relative;
+    box-shadow:0 0 35px rgba(200,0,255,0.35);
+}
+
+/* === FORM GLASS === */
+form{
+    background:rgba(10,0,25,0.45);
+    padding:25px;
+    border-radius:14px;
+    border:1px solid rgba(255,0,200,0.6);
+    backdrop-filter: blur(6px);
+    box-shadow:0 0 22px rgba(255,0,200,0.4);
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    margin-top:6px;
+    border:none;
+    outline:none;
+    background:rgba(255,255,255,0.08);
+    color:white;
+}
+
+input:focus, textarea:focus{
+    box-shadow:0 0 15px #ff29ff;
+    background:rgba(255,255,255,0.12);
+}
+
+textarea{ height:110px; }
+
+/* === BUTTON NEON === */
+.btn{
+    margin-top:20px;
+    padding:12px 24px;
+    border-radius:20px;
+    background:linear-gradient(45deg,#9900ff,#ff29ff);
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+    color:#fff;
+    transition:.3s;
+    box-shadow:0 0 14px #ff29ff;
+}
+.btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px #ff29ff,0 0 35px #cc00ff;
+}
+
+/* === THANK YOU EFFECT === */
+#thanks{
+    text-align:center;
+    margin-top:20px;
+    font-size:16px;
+    color:#ffccff;
+    display:none;
+    text-shadow:0 0 15px #ff66ff,0 0 25px #ffccff;
+    animation: glow 1.2s ease-in-out infinite alternate;
+}
+@keyframes glow{
+    from{ text-shadow:0 0 5px #ff66ff,0 0 10px #ffccff;}
+    to{ text-shadow:0 0 15px #ff66ff,0 0 25px #ffccff;}
+}
+
+/* === FOOTER === */
+footer{
+    text-align:center;
+    padding:20px;
+    opacity:0.9;
+    font-size:14px;
+    color:#ffb7ff;
+    text-shadow:0 0 10px #ff80ff;
+    border-top:1px solid rgba(255,255,255,0.15);
+    margin-top:40px;
+    z-index:3;
+    position:relative;
+}
+</style>
+</head>
+<body>
+
+<!-- LIGHTNING LAYER -->
+<div class="lightning-layer">
+  <div class="lightning"></div>
+  <div class="lightning"></div>
+  <div class="lightning"></div>
+</div>
+
+<!-- MASSIVE NEON PARTICLES -->
+<div id="neonParticles"></div>
+
+<!-- HEADER -->
+<header id="main-header">
+    <div class="logo">CYBERCITY</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="tentang.html">About</a>
+        <a href="galeri.html">Gallery</a>
+        <a href="kontak.html">Contact</a>
+    </nav>
+</header>
+
+<!-- CONTAINER -->
+<div class="container">
+    <!-- TERMINAL + SPARKS + GLITCH -->
+    <div class="terminal-layer"><pre id="terminalText"></pre></div>
+    <div class="sparks-layer"></div>
+    <div class="glitch-layer"></div>
+    <div class="flash-layer"></div>
+
+    <h1 data-text="Contact CyberCity">Contact CyberCity</h1>
+
+    <p class="sub" style="text-align:center;opacity:.8;">
+        Punya saran, kritik, atau just wanna reach out?<br>
+        Drop your message here — keep it simple and chill.
+    </p>
+
+    <form id="contactForm">
+        <label>Full Name</label>
+        <input type="text" placeholder="Tulis nama kamu di sini">
+        <label>Email</label>
+        <input type="email" placeholder="Masukkan email kamu">
+        <label>Message</label>
+        <textarea placeholder="Tulis pesan kamu di sini..."></textarea>
+        <button class="btn" type="submit">Send Message</button>
+    </form>
+
+    <p id="thanks">Thanks ya, pesan lo udah masuk. Nanti kita follow up, chill aja brok.</p>
+</div>
+
+<div style="text-align:center; opacity:0.8; margin-top:10px;">
+    <div id="tanggal"></div>
+    <div id="jam" style="font-size:20px; margin-top:3px;"></div>
+    <div id="greet" style="margin-top:5px;"></div>
+</div>
+
+<footer>
+   CopyRight Egi Noval Arianto — 251011700040 — 01SIFP001
+</footer>
+
+<script src="waktu.js"></script>
+
+<script>
+setTimeout(()=>{ document.body.classList.add("loaded"); },1000);
+
+window.addEventListener('scroll', function(){
+    const header = document.getElementById('main-header');
+    if(window.scrollY > 30){
+        header.classList.add('scrolled');
+    } else{
+        header.classList.remove('scrolled');
+    }
+});
+
+document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const thanks = document.getElementById("thanks");
+    thanks.style.display = "block";
+
+    const form = this;
+    form.style.transition="all 0.3s";
+    form.style.background="rgba(255,0,200,0.35)";
+    form.style.border="1px solid rgba(255,255,255,0.8)";
+    setTimeout(()=>{
+        form.style.background="rgba(10,0,25,0.45)";
+        form.style.border="1px solid rgba(255,0,200,0.6)";
+    }, 800);
+});
+</script>
+<script>
+// === SIMULASI PROGRAM BERJALAN ===
+const terminal = document.getElementById("terminalText");
+const commands = [
+  "Initializing CyberCity v3.14...",
+  "Loading neon modules...",
+  "Connecting to dragon-core...",
+  "Packet 4512 received...",
+  "Running diagnostics...",
+  "Memory allocation: OK",
+  "Launching neon particles...",
+  "System online ✔",
+  "Random error: 0x00FFEE",
+  "Override protocol activated...",
+  "Streaming data packets...",
+  "User input detected...",
+];
+
+function addTerminalLine(){
+    const line = commands[Math.floor(Math.random()*commands.length)];
+    terminal.textContent += line + "\n";
+    if(terminal.textContent.split("\n").length > 50){
+        terminal.textContent = terminal.textContent.split("\n").slice(30).join("\n");
+    }
+}
+
+// Jalankan tiap 200ms
+setInterval(addTerminalLine, 150);
+
+// Neon random blink
+setInterval(()=> {
+    const neon = document.querySelectorAll(".neon-dust");
+    neon.forEach(n=>{
+        n.style.opacity = Math.random();
+    });
+}, 150);
+</script>
+
+<script>
+// === FIX TERMINAL CHAOS ULTRA ===
+const terminal = document.getElementById("terminalText");
+const ultraCommands = [
+  "Initializing CyberCity v4.99...",
+  "Loading neon-core modules...",
+  "Connecting to dragon-core v9.1...",
+  "Packet flood detected...",
+  "Memory allocation: OVERLOAD",
+  "Launching infinite neon particles...",
+  "System online ✔✔✔",
+  "Random error: 0xDEADFF",
+  "Override protocol: ACTIVE",
+  "Streaming data packets at 9000TPS...",
+  "User input detected...",
+  "Warning: GRID COLLAPSE",
+  "Encrypting flux data...",
+  "Signal interference detected...",
+  "Launching subroutines...",
+  "Firewall breach attempt...",
+  "Neon grids ONLINE",
+  "Chaos protocol ENGAGED",
+];
+
+function addTerminalUltra(){
+    const line = ultraCommands[Math.floor(Math.random()*ultraCommands.length)];
+    const span = document.createElement("span");
+    span.textContent = line;
+    span.style.opacity = 0;
+    span.style.filter = `blur(${Math.random()*1.5}px)`;
+    span.style.color = `hsl(${Math.random()*360},100%,${50+Math.random()*50}%)`;
+
+    terminal.appendChild(span);
+    terminal.appendChild(document.createElement("br"));
+
+    let op = 0;
+    const fade = setInterval(()=>{
+        op += 0.05 + Math.random()*0.05;
+        span.style.opacity = op;
+        if(op>=1) clearInterval(fade);
+    },5);
+
+    terminal.scrollTop = terminal.scrollHeight;
+
+    const lines = terminal.querySelectorAll("span, br");
+    if(lines.length > 300){
+        for(let i=0;i<50;i++){
+            if(terminal.firstChild) terminal.removeChild(terminal.firstChild);
+        }
+    }
+}
+setInterval(addTerminalUltra,60);
+</script>
+<script>
+// NEON OVERLOAD 500+
+const neonOverload = [];
+for(let i=0;i<500;i++){
+    const p = document.createElement("div");
+    p.className="neon-dust";
+    p.style.left = Math.random()*100+"%";
+    p.style.top = Math.random()*100+"%";
+    const size = 1 + Math.random()*10;
+    p.style.width = p.style.height = size+"px";
+    p.style.background = `hsl(${Math.random()*360},100%,70%)`;
+    p.style.opacity = 0.1+Math.random()*0.9;
+    p.style.filter = `blur(${Math.random()*3}px)`;
+    document.body.appendChild(p);
+    neonOverload.push(p);
+}
+setInterval(()=>{
+    neonOverload.forEach(p=>{
+        const x = (Math.random()-0.5)*8;
+        const y = (Math.random()-0.5)*8;
+        const scale = 0.3 + Math.random()*2;
+        p.style.transform = `translate(${x}px,${y}px) scale(${scale})`;
+        p.style.background = `hsl(${Math.random()*360},100%,70%)`;
+        p.style.opacity = 0.05 + Math.random()*0.95;
+    });
+},70);
+
+// SPARKS MAX CHAOS
+const sparksLayer = document.querySelector(".sparks-layer");
+function createSparkUltra(){
+    const spark = document.createElement("div");
+    spark.className="spark";
+    spark.style.position="absolute";
+    spark.style.width=1+Math.random()*6+"px";
+    spark.style.height=1+Math.random()*20+"px";
+    spark.style.left=Math.random()*100+"%";
+    spark.style.top=Math.random()*100+"%";
+    spark.style.background = `hsl(${Math.random()*360},100%,70%)`;
+    spark.style.opacity = 0.1+Math.random()*0.9;
+    spark.style.transform = `rotate(${Math.random()*360}deg)`;
+    sparksLayer.appendChild(spark);
+    setTimeout(()=>spark.remove(),200+Math.random()*500);
+}
+setInterval(()=>{ for(let i=0;i<10;i++) createSparkUltra(); },40);
+
+// GLITCH MAX CHAOS
+const glitchLayer = document.querySelector(".glitch-layer");
+function createGlitchUltra(){
+    const line = document.createElement("div");
+    line.className="glitch-line";
+    line.style.position="absolute";
+    line.style.height=(1+Math.random()*5)+"px";
+    line.style.width=(20+Math.random()*80)+"%";
+    line.style.background = `hsl(${Math.random()*360},100%,80%)`;
+    line.style.top=Math.random()*100+"%";
+    line.style.left=Math.random()*10+"%";
+    line.style.opacity = 0.05+Math.random()*0.15;
+    line.style.transform = `rotate(${Math.random()*5-2.5}deg)`;
+    glitchLayer.appendChild(line);
+    setTimeout(()=>line.remove(),50+Math.random()*400);
+}
+setInterval(createGlitchUltra,50);
+
+// LIGHTNING MAX CHAOS
+const lightning = document.querySelectorAll(".lightning");
+const flashLayer = document.querySelector(".flash-layer");
+function flashLightningUltra(){
+    lightning.forEach(l=>{
+        l.style.opacity = 0.5 + Math.random()*0.8;
+        l.style.height = 80 + Math.random()*200 + "px";
+        l.style.transform = `rotate(${Math.random()*20-10}deg)`;
+    });
+    flashLayer.style.background = `rgba(255,255,255,${0.2+Math.random()*0.4})`;
+    flashLayer.style.opacity = 0.2 + Math.random()*0.5;
+    setTimeout(()=>flashLayer.style.opacity=0,50+Math.random()*50);
+
+    // container shake mega
+    const container = document.querySelector(".container");
+    container.style.transform = `translate(${Math.random()*10-5}px,${Math.random()*10-5}px) rotate(${Math.random()*2-1}deg)`;
+    setTimeout(()=>container.style.transform="translate(0,0) rotate(0)",60);
+}
+setInterval(flashLightningUltra,300);
+
+// BODY CHAOS SHAKE
+setInterval(()=>{
+    document.body.style.transform = `translate(${Math.random()*4-2}px,${Math.random()*4-2}px) rotate(${Math.random()*1-0.5}deg)`;
+    setTimeout(()=>document.body.style.transform="translate(0,0) rotate(0)",30);
+},50);
+
+// EXTRA: RANDOM NEON FLARE
+setInterval(()=>{
+    document.querySelectorAll(".neon-dust").forEach(p=>{
+        if(Math.random()<0.1){
+            p.style.transform = `scale(${2+Math.random()*3})`;
+            p.style.opacity = 0.9 + Math.random()*0.1;
+        }
+    });
+},100);
+</script>
+</body>
+</html>

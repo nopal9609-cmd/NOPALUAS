@@ -1,0 +1,948 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberCity - Gallery</title>
+
+<!-- GOOGLE FONTS FUTURISTIC -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+/* ===== FONT FUTURISTIC ===== */
+body{
+    font-family:'Poppins', sans-serif;
+}
+
+/* ================= FULLSCREEN NEON LOADING SCREEN ================= */
+#loading-screen{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at 50% 40%, rgba(0,255,255,.15), transparent 70%),
+             radial-gradient(circle at 60% 60%, rgba(255,0,255,.12), transparent 75%),
+             #020617;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  z-index:9999;
+  overflow:hidden;
+  transition: all 1s ease-in-out;
+}
+
+/* ===== CYBERPUNK SECURITY LOADING ELEMENTS ===== */
+.loading-ring{
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  border:4px solid rgba(0,255,255,.25);
+  border-top:4px solid cyan;
+  animation:spinLoader 1.3s linear infinite;
+  box-shadow:0 0 25px rgba(0,255,255,.6), inset 0 0 25px rgba(0,255,255,.4);
+  position:relative;
+}
+
+.loading-ring::before{
+  content:"";
+  position:absolute;
+  top:10px;
+  left:10px;
+  right:10px;
+  bottom:10px;
+  border-radius:50%;
+  border:2px solid rgba(255,0,255,.5);
+  border-right:2px solid transparent;
+  animation:spinReverse 2s linear infinite;
+}
+
+.loading-ring::after{
+  content:"";
+  position:absolute;
+  top:20px;
+  left:20px;
+  right:20px;
+  bottom:20px;
+  border-radius:50%;
+  border:1px solid rgba(0,255,150,.7);
+  border-bottom:1px solid transparent;
+  animation:spinLoader 1.5s linear infinite reverse;
+}
+
+.loading-title{
+  margin-top:25px;
+  font-family:'Orbitron',sans-serif;
+  font-size:22px;
+  letter-spacing:3px;
+  color:#e0faff;
+  text-shadow:0 0 12px cyan,0 0 25px #ff00ff;
+  animation:pulseText 1.8s infinite;
+  text-align:center;
+  position:relative;
+}
+
+.loading-title::before{
+  content:"[SECURITY SCAN]";
+  position:absolute;
+  top:-5px;
+  left:0;
+  right:0;
+  color:#ff0000;
+  font-size:14px;
+  text-shadow:0 0 10px #ff0000;
+  animation:glitchScan 0.5s infinite;
+}
+
+.loading-bar{
+  margin-top:18px;
+  width:230px;
+  height:7px;
+  border-radius:10px;
+  background:rgba(255,255,255,.15);
+  overflow:hidden;
+  box-shadow:0 0 15px rgba(0,255,255,.5), inset 0 0 12px rgba(255,0,255,.4);
+  position:relative;
+}
+
+.loading-fill{
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg, cyan,#00ffff,#ff00ff,#ff33ff);
+  animation:loadBar 4s ease-in-out forwards;
+  box-shadow:0 0 10px rgba(0,255,255,.8);
+}
+
+.loading-fill::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:20px;
+  height:100%;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+  animation:scanLine 4s ease-in-out forwards;
+}
+
+.loading-status{
+  margin-top:15px;
+  font-family:'Orbitron',sans-serif;
+  font-size:16px;
+  color:#00ffff;
+  text-shadow:0 0 8px cyan;
+  text-align:center;
+  animation:statusChange 4s steps(4) infinite;
+}
+
+/* === PARTICLES === */
+.particles-container{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+.particle{
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:#ff00ff;
+  border-radius:50%;
+  box-shadow:0 0 10px #ff00ff;
+  animation:particleFloat 3s infinite ease-in-out;
+}
+
+/* ===== HOLOGRAM TERMINAL SIMULATION ===== */
+.hologram-terminal{
+  position:absolute;
+  bottom:20px;
+  left:20px;
+  width:300px;
+  height:150px;
+  background:rgba(0,0,0,0.8);
+  border:1px solid rgba(0,255,255,0.5);
+  border-radius:5px;
+  box-shadow:0 0 20px rgba(0,255,255,0.5);
+  font-family:'Orbitron',sans-serif;
+  font-size:12px;
+  color:#00ffff;
+  padding:10px;
+  overflow:hidden;
+  animation:hologramFlicker 2s infinite;
+}
+
+.hologram-terminal::before{
+  content:"> INITIALIZING NEURAL LINK...";
+  display:block;
+  animation:typewriter 3s steps(30) infinite;
+}
+
+/* ===== LED EXPLOSION FULL SCREEN ===== */
+.bomb-effect {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10001;
+  overflow: hidden;
+}
+
+.bomb-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,255,255,1) 0%, rgba(255,0,255,0.8) 30%, transparent 70%);
+  transform: scale(0);
+  animation: bombExplode 1.5s ease-out forwards;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 20px cyan) drop-shadow(0 0 30px magenta);
+}
+
+@keyframes bombExplode {
+  0% { transform: scale(0); opacity: 1; }
+  40% { transform: scale(2); opacity: 0.8; }
+  70% { transform: scale(4); opacity: 0.5; }
+  100% { transform: scale(6); opacity: 0; }
+}
+
+
+@keyframes hologramFlicker{
+  0%,100%{opacity:1;}
+  50%{opacity:0.7;}
+}
+
+@keyframes typewriter{
+  0%{content:"> ";}
+  10%{content:"> I";}
+  20%{content:"> IN";}
+  30%{content:"> INI";}
+  40%{content:"> INIT";}
+  50%{content:"> INITI";}
+  60%{content:"> INITIA";}
+  70%{content:"> INITIAL";}
+  80%{content:"> INITIALI";}
+  90%{content:"> INITIALIZ";}
+  100%{content:"> INITIALIZING NEURAL LINK...";}
+}
+
+@keyframes spinLoader{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes spinReverse{from{transform:rotate(360deg)}to{transform:rotate(0)}}
+@keyframes pulseText{0%,100%{opacity:.9}50%{opacity:.5}}
+@keyframes loadBar{0%{width:0%}100%{width:100%}}
+@keyframes scanLine{0%{left:0}100%{left:calc(100% - 20px)}}
+@keyframes glitchScan{0%{transform:translate(0)}25%{transform:translate(-1px,1px)}50%{transform:translate(1px,-1px)}75%{transform:translate(-1px,-1px)}100%{transform:translate(0)}}
+@keyframes statusChange{0%{content:"SCANNING NETWORK..."}25%{content:"DETECTING THREATS..."}50%{content:"ENCRYPTING DATA..."}75%{content:"AUTHENTICATING..."}100%{content:"ACCESS GRANTED"}}
+@keyframes particleFloat{0%,100%{transform:translateY(0) scale(1); opacity:0.5}50%{transform:translateY(-20px) scale(1.2); opacity:1}}
+
+/* ===== RADAR SCAN CAMERA CYBERPUNK ===== */
+.radar-wrapper{
+    position:fixed;
+    bottom:40px;
+    right:40px;
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    border:2px solid rgba(0,255,255,.4);
+    box-shadow:
+        0 0 15px #0ff,
+        inset 0 0 20px #0ff;
+    background:radial-gradient(circle,#001014,#000000);
+    overflow:hidden;
+    z-index:10;
+    backdrop-filter:blur(4px);
+}
+
+.radar-wrapper::after{
+    content:"";
+    position:absolute;
+    inset:-15px;
+    border-radius:50%;
+    box-shadow:
+        0 0 25px rgba(0,255,255,.6),
+        0 0 45px rgba(0,255,255,.5),
+        0 0 75px rgba(0,255,255,.4);
+    z-index:-1;
+}
+
+.radar-line{
+    position:absolute;
+    width:50%;
+    height:2px;
+    background:#00ffff;
+    transform-origin:right center;
+    top:50%;
+    left:50%;
+    filter:drop-shadow(0 0 10px cyan);
+    animation:spin 3.2s linear infinite;
+    box-shadow:
+        0 0 12px cyan,
+        0 0 35px rgba(0,255,255,.8);
+}
+
+@keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+.radar-grid{
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    background:
+    radial-gradient(circle,#0ff2 2px,transparent 2px),
+    repeating-radial-gradient(circle,transparent 0 18px,#0ff2 18px 19px);
+    opacity:.3;
+}
+
+/* radar dots target */
+.radar-dot{
+    position:absolute;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#ff00ff;
+    box-shadow:0 0 10px #ff00ff;
+    animation:
+        blink 1.2s infinite,
+        moveDot 6s infinite ease-in-out;
+}
+
+@keyframes blink{
+    0%{opacity:.1}
+    50%{opacity:1}
+    100%{opacity:.1}
+}
+
+@keyframes moveDot{
+    0%{ transform:translate(0,0);}
+    50%{ transform:translate(6px,-6px);}
+    100%{ transform:translate(0,0);}
+}
+
+body{
+    margin:0;
+    color:#f0f0f0;
+    min-height:100vh;
+    position:relative;
+    overflow-x:hidden;
+
+    /* BACKGROUND UTAMA */
+    background: url("cyberbusy.jpg") no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+
+    /* SUPER ALIVE EFFECTS */
+    animation: subtleGlitch 12s infinite alternate, hueShift 30s linear infinite;
+    box-shadow: inset 0 0 250px rgba(0,255,255,0.2);
+}
+
+/* LAYER GLOW + PARALLAX */
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(0,255,255,0.18), transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255,0,255,0.18), transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(0,255,150,0.12), transparent 50%);
+    pointer-events:none;
+    mix-blend-mode:screen;
+    animation: neonPulse 14s ease-in-out infinite alternate, parallaxShift 60s linear infinite;
+    z-index:0;
+}
+
+/* Floating light streaks */
+.light-streak{
+    position:fixed;
+    width:2px;
+    height:100px;
+    background: linear-gradient(to bottom, cyan, magenta, purple);
+    opacity:0.15;
+    pointer-events:none;
+    filter: blur(2px);
+    animation: streakMove linear infinite;
+    z-index:0;
+}
+
+@keyframes streakMove{
+    0%{transform: translateY(-120%) translateX(0);}
+    100%{transform: translateY(120%) translateX(30px);}
+}
+
+/* Neon pulse + parallax */
+@keyframes neonPulse{
+    0%{transform: scale(1) translate(0,0); opacity:0.3;}
+    50%{transform: scale(1.08) translate(15px,-15px); opacity:0.5;}
+    100%{transform: scale(1) translate(-10px,10px); opacity:0.3;}
+}
+@keyframes parallaxShift{
+    0%{transform: translate(0,0);}
+    50%{transform: translate(-25px,15px);}
+    100%{transform: translate(0,0);}
+}
+@keyframes hueShift{
+    0%{filter:hue-rotate(0deg);}
+    50%{filter:hue-rotate(25deg);}
+    100%{filter:hue-rotate(0deg);}
+}
+
+/* === HEADER === */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 50px;
+    background:rgba(10,15,60,0.6);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid rgba(255,0,50,0.6);
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+/* ====== UPGRADE FONT FUTURISTIC ====== */
+.logo,
+nav a,
+#jam,#tanggal,#greet,
+h1{
+    font-family:'Orbitron',sans-serif;
+    letter-spacing:2px;
+}
+
+/* LOGO NEON */
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#ff00ff;
+    text-shadow:0 0 12px #ff00ff,0 0 30px #ff00ff;
+}
+
+/* NAV NEON */
+nav a{
+    color:#e6e6ff;
+    margin-left:25px;
+    text-decoration:none;
+}
+nav a:hover{
+    color:#ff6bff;
+    text-shadow:0 0 15px #ff00ff;
+}
+
+/* === GLITCH H1 === */
+h1{
+    position:relative;
+    color:#ff66ff;
+    font-size:48px;
+    text-align:center;
+    text-transform:uppercase;
+    margin-bottom:25px;
+    text-shadow:0 0 15px #ff33ff;
+}
+
+/* === CONTAINER & CARDS === */
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:20px;
+    display:none; /* hidden until load */
+}
+
+.gallery{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+/* ===== CARD & IMAGE NEON UPGRADE ===== */
+.card {
+    background: linear-gradient(145deg, rgba(255,0,150,0.15), rgba(0,255,255,0.1));
+    border-radius: 12px;
+    padding: 12px;
+    border: 1px solid rgba(255,0,255,0.4);
+    box-shadow:
+        0 0 20px rgba(255,0,255,0.3),
+        inset 0 0 25px rgba(255,0,255,0.15);
+    transition: all 0.4s ease-in-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.35s ease, filter 0.35s ease, box-shadow 0.35s ease;
+    box-shadow:
+        0 0 20px rgba(255,0,255,0.7),
+        0 0 40px rgba(0,255,255,0.5);
+}
+
+/* efek hover neon meledak */
+.card:hover img {
+    transform: scale(1.08) rotate(-1.5deg);
+    filter: brightness(1.3) saturate(1.5);
+    box-shadow:
+        0 0 50px rgba(255,0,255,1),
+        0 0 80px rgba(0,255,255,1),
+        0 0 120px rgba(255,255,255,0.7);
+}
+
+/* tambahan parallax neon dust untuk setiap card */
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: radial-gradient(circle, rgba(255,0,255,0.2), transparent 70%);
+    opacity: 0.3;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    transform: scale(1) translateZ(0);
+    transition: transform 0.4s ease;
+}
+
+.card:hover::before {
+    transform: scale(1.2) translateZ(0);
+    opacity: 0.5;
+}
+
+.card p{
+    text-align:center;
+    margin-top:8px;
+    opacity:0.9;
+    color:#ffdfff;
+    text-shadow:0 0 6px rgba(255,0,255,0.6);
+}
+@keyframes floatGlow {
+    0% { transform: translate(0,0) scale(1); opacity: 0.6; }
+    50% { transform: translate(5px,-5px) scale(1.05); opacity: 0.9; }
+    100% { transform: translate(-5px,5px) scale(1); opacity: 0.6; }
+}
+
+/* ===== CLOCK UPGRADE ===== */
+.clock-box{
+    text-align:center;
+    margin-top:15px;
+    font-size:32px;
+    font-weight:900;
+    text-shadow:0 0 10px cyan,0 0 20px #ff00ff;
+}
+
+/* ===== FAKE WARNING (SYSTEM ERROR) - CENTERED ===== */
+#fake-warning{
+    position:fixed;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    background:rgba(0,0,0,0.9);
+    z-index:10000;
+    opacity:0;
+    transition:opacity 0.5s ease;
+}
+
+#fake-warning h2{
+    font-family:'Orbitron',sans-serif;
+    font-size:36px;
+    color:#ff0000;
+    text-shadow:0 0 20px #ff0000;
+    animation:glitchError 0.3s infinite;
+    margin-bottom:20px;
+}
+
+#fake-warning p{
+    font-family:'Poppins',sans-serif;
+    font-size:18px;
+    color:#ffaaaa;
+    text-shadow:0 0 10px #ff0000;
+    text-align:center;
+    line-height:1.5;
+}
+
+@keyframes glitchError{
+    0%{transform:translate(0)}
+    20%{transform:translate(-2px,2px)}
+    40%{transform:translate(-2px,-2px)}
+    60%{transform:translate(2px,2px)}
+    80%{transform:translate(2px,-2px)}
+    100%{transform:translate(0)}
+}
+
+/* FOOTER */
+footer{
+    margin-top:30px;
+    text-align:center;
+    padding:20px;
+    color:#ffe6ff;
+    font-family:'Orbitron';
+    text-shadow:0 0 
+    12px #ff00ff;
+}
+
+</style>
+</head>
+<body>
+
+<div id="loading-screen">
+  <!-- Neon Smoke -->
+  <div class="neon-smoke"></div>
+  <div class="neon-smoke second"></div>
+
+  <!-- Particles & Sparks -->
+  <div class="particles-container"></div>
+  <div class="sparks-container"></div>
+
+  <!-- Flying Drones -->
+  <div class="drone-container"></div>
+
+  <!-- Cyberpunk Eye Scan -->
+  <div class="scan-eye-wrapper">
+    <div class="eye-circle layer1"></div>
+    <div class="eye-circle layer2"></div>
+    <div class="eye-circle layer3"></div>
+    <div class="eye-circle layer4"></div>
+    <div class="eye-circle layer5"></div>
+    <div class="eye-pupil"></div>
+    <div class="eye-scan-line"></div>
+    <div class="eye-targets"></div>
+    <div class="scan-text">SCANNING FACE ID...</div>
+  </div>
+
+  <!-- Holo Terminal -->
+  <div class="holo-terminal">
+    <div class="holo-text"></div>
+    <div class="holo-progress"><div class="holo-bar"></div></div>
+    <div class="holo-status"></div>
+  </div>
+
+  <!-- City Lights & Floating Holograms -->
+  <div class="city-lights"></div>
+  <div class="holo-floating"></div>
+
+  <!-- Glitch Overlay -->
+  <div class="glitch-overlay"></div>
+</div>
+
+<style>
+/* =================== FULLSCREEN LOADING =================== */
+#loading-screen{position:fixed;inset:0;background:#010101;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;font-family:'Orbitron',sans-serif;z-index:9999;}
+
+/* ===== NEON SMOKE ===== */
+.neon-smoke,.neon-smoke.second{position:absolute;inset:0;opacity:0.15;mix-blend-mode:screen;}
+.neon-smoke{background:radial-gradient(circle,rgba(0,255,255,0.08),transparent 70%);animation:smokeMove 25s linear infinite alternate;}
+.neon-smoke.second{background:radial-gradient(circle,rgba(255,0,255,0.08),transparent 70%);animation:smokeMove 30s linear infinite alternate;}
+@keyframes smokeMove{0%{transform:translate(0,0) scale(1);}50%{transform:translate(120px,-80px) scale(1.2);}100%{transform:translate(0,0) scale(1);}}
+
+/* ===== PARTICLES & SPARKS ===== */
+.particles-container{position:absolute;inset:0;pointer-events:none;}
+.particle{position:absolute;width:2px;height:2px;border-radius:50%;background:cyan;box-shadow:0 0 8px cyan,0 0 16px magenta;animation:floatParticle 25s ease-in-out infinite;}
+@keyframes floatParticle{0%,100%{transform:translate(0,0) scale(1);opacity:0.2;}50%{transform:translate(calc(var(--x)*80px),calc(var(--y)*80px)) scale(1.5);opacity:1;}}
+.sparks-container{position:absolute;inset:0;pointer-events:none;}
+.spark{position:absolute;width:2px;height:2px;background:white;box-shadow:0 0 8px cyan,0 0 12px magenta;animation:sparkFlash 0.3s infinite alternate;}
+@keyframes sparkFlash{0%{opacity:0;}50%{opacity:1;}100%{opacity:0;}}
+
+/* ===== DRONES ===== */
+.drone-container{position:absolute;inset:0;pointer-events:none;}
+.drone{position:absolute;width:8px;height:4px;background:linear-gradient(90deg,cyan,magenta);border-radius:2px;animation:droneFly 15s linear infinite;}
+@keyframes droneFly{0%{transform:translate(-50px,10vh);}50%{transform:translate(100vw,40vh);}100%{transform:translate(-50px,10vh);}}
+
+/* ===== EYE SCAN ===== */
+.scan-eye-wrapper{position:relative;width:350px;height:350px;margin-bottom:30px;}
+.eye-circle{position:absolute;border-radius:50%;box-shadow:0 0 60px cyan,0 0 100px magenta;}
+.layer1{inset:0;border:2px solid cyan;animation:rotateCircle 10s linear infinite;}
+.layer2{width:240px;height:240px;top:55px;left:55px;border:2px dashed magenta;animation:rotateCircleReverse 12s linear infinite;}
+.layer3{width:180px;height:180px;top:85px;left:85px;border:1px dotted purple;animation:rotateCircle 14s linear infinite;}
+.layer4{width:130px;height:130px;top:110px;left:110px;border:1px dashed cyan;animation:rotateCircleReverse 16s linear infinite;}
+.layer5{width:80px;height:80px;top:135px;left:135px;border:1px solid magenta;animation:rotateCircle 18s linear infinite;}
+.eye-pupil{position:absolute;width:50px;height:50px;top:50%;left:50%;margin:-25px 0 0 -25px;border-radius:50%;background:radial-gradient(circle,magenta,transparent);box-shadow:0 0 60px magenta,0 0 120px cyan;}
+.eye-scan-line{position:absolute;width:3px;height:350px;top:0;left:50%;background:linear-gradient(180deg,cyan,transparent);transform-origin:center top;animation:scanningLine 2s linear infinite;}
+.scan-text{position:absolute;bottom:-30px;width:100%;text-align:center;color:cyan;text-shadow:0 0 25px cyan,0 0 40px magenta;font-size:18px;font-weight:bold;}
+.eye-targets{position:absolute;inset:0;}
+.eye-target-dot{position:absolute;width:6px;height:6px;border-radius:50%;background:#ff00ff;box-shadow:0 0 20px #ff00ff;animation:targetBlink 1.5s infinite alternate;}
+@keyframes targetBlink{0%{opacity:0.1;}50%{opacity:1;}100%{opacity:0.1;}}
+@keyframes rotateCircle{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+@keyframes rotateCircleReverse{0%{transform:rotate(360deg);}100%{transform:rotate(0deg);}}
+@keyframes scanningLine{0%{transform:rotate(0deg);}50%{transform:rotate(180deg);}100%{transform:rotate(360deg);}}
+
+/* ===== HOLO TERMINAL ===== */
+.holo-terminal{width:550px;background:rgba(0,0,0,0.7);border:1px solid cyan;border-radius:12px;padding:25px;color:cyan;box-shadow:0 0 50px cyan,inset 0 0 40px magenta;margin-top:25px;}
+.holo-text{font-size:18px;margin-bottom:12px;text-shadow:0 0 12px cyan,0 0 25px magenta;}
+.holo-progress{width:100%;height:12px;background:rgba(255,255,255,0.05);border-radius:6px;overflow:hidden;margin-bottom:12px;}
+.holo-bar{width:0%;height:100%;background:linear-gradient(90deg,cyan,magenta,purple);animation:holoLoad 150s forwards;}
+.holo-status{font-size:14px;text-shadow:0 0 12px cyan,0 0 25px magenta;animation:holoStatus 150s steps(5) forwards;}
+@keyframes holoLoad{0%{width:0%;}100%{width:100%;}}
+@keyframes holoStatus{0%{content:"INITIALIZING...";}20%{content:"SCANNING SYSTEM...";}40%{content:"AUTHENTICATING...";}60%{content:"LOADING MODULES...";}80%{content:"ACCESS GRANTED";}100%{content:"ACCESS GRANTED";}}
+
+/* ===== GLITCH OVERLAY ===== */
+.glitch-overlay{position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,0,255,0.02)0 2px,transparent 2px 4px);pointer-events:none;animation:glitchAnim 0.5s infinite;}
+@keyframes glitchAnim{0%,100%{transform:translate(0,0);}25%{transform:translate(-2px,2px);}50%{transform:translate(2px,-2px);}75%{transform:translate(-1px,-1px);}}
+</style>
+
+<script>
+// ===== PARTICLES =====
+const particleContainer=document.querySelector('.particles-container');
+for(let i=0;i<1200;i++){
+  const p=document.createElement('div');
+  p.classList.add('particle');
+  p.style.setProperty('--x',(Math.random()*2-1).toFixed(2));
+  p.style.setProperty('--y',(Math.random()*2-1).toFixed(2));
+  p.style.top=Math.random()*100+"%";
+  p.style.left=Math.random()*100+"%";
+  particleContainer.appendChild(p);
+}
+
+// ===== SPARKS =====
+const sparksContainer=document.querySelector('.sparks-container');
+for(let i=0;i<80;i++){
+  const s=document.createElement('div');
+  s.classList.add('spark');
+  s.style.top=Math.random()*100+"%";
+  s.style.left=Math.random()*100+"%";
+  sparksContainer.appendChild(s);
+}
+
+// ===== TARGET DOTS =====
+const targetsContainer=document.querySelector('.eye-targets');
+for(let i=0;i<80;i++){
+  const dot=document.createElement('div');
+  dot.classList.add('eye-target-dot');
+  dot.style.top=Math.random()*80+10+"%";
+  dot.style.left=Math.random()*80+10+"%";
+  dot.style.animationDelay=Math.random()*2+"s";
+  targetsContainer.appendChild(dot);
+}
+
+// ===== DRONES =====
+const droneContainer=document.querySelector('.drone-container');
+for(let i=0;i<10;i++){
+  const drone=document.createElement('div');
+  drone.classList.add('drone');
+  drone.style.top=(5+i*7)+"vh";
+  drone.style.left="-50px";
+  drone.style.animationDelay=(i*1.8)+"s";
+  droneContainer.appendChild(drone);
+}
+
+// ===== HOLO TERMINAL =====
+const holoText=document.querySelector('.holo-text');
+const holoStatus=document.querySelector('.holo-status');
+const messages=["ACCESSING MAINFRAME...","DECRYPTING MODULES...","VALIDATING BIOMETRICS...","LOADING CYBERCITY NETWORK..."];
+let i=0;
+setInterval(()=>{holoText.textContent=messages[i%messages.length];holoStatus.textContent=messages[i%messages.length];i++;},5000);
+
+// ===== AUTO HIDE AFTER 2.5 MIN =====
+window.addEventListener('load',function(){
+  const loader=document.getElementById('loading-screen');
+  setTimeout(()=>{loader.style.display='none';},150000);
+});
+</script>
+
+
+<!-- NEON GRID BACKGROUND -->
+<div class="background-grid"></div>
+
+<!-- (SEMUA BAGIAN HTML LO TETAP — TIDAK ADA YANG DIHAPUS) -->
+
+<!-- NEON PARTICLES -->
+<div class="neon-dust"></div>
+<div class="neon-dust"></div>
+<div class="neon-dust"></div>
+<div class="neon-dust"></div>
+<div class="neon-dust"></div>
+
+<!-- FLOATING NEON DRONES -->
+<div class="drone"></div>
+<div class="drone"></div>
+<div class="drone"></div>
+
+<!-- LAMPU GEDUNG -->
+<div class="building-light"></div>
+<div class="building-light"></div>
+<div class="building-light"></div>
+<div class="building-light"></div>
+<div class="building-light"></div>
+
+<!-- RADAR -->
+<div class="radar-wrapper">
+    <div class="radar-grid"></
+
+    <div class="radar-dot" style="top:30%; left:55%"></div>
+    <div class="radar-dot" style="top:60%; left:40%"></div>
+    <div class="radar-dot" style="top:45%; left:70%"></div>
+</div>
+
+<!-- FAKE WARNING -->
+<div id="fake-warning">
+    <h2>!!! SYSTEM ERROR !!!</h2>
+    <p>Unable to load <span>CyberCity Data</span></p>
+    <p>Potential <span>Security Breach</span> detected.</p>
+    <p>Contact Admin or Restart System</p>
+</div>
+
+<!-- FULLSCREEN TRIGGER -->
+<div id="fullscreen-trigger"></div>
+
+<!-- BOMB EFFECT CONTAINER -->
+<div class="bomb-effect" id="bomb-effect"></div>
+
+<header id="main-header">
+    <div class="logo">CYBERCITY</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="tentang.html">About</a>
+        <a href="galeri.html">Gallery</a>
+        <a href="kontak.html">Contact</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h1 data-text="CyberCity Gallery">CyberCity Gallery</h1>
+
+    <p>Welcome to the gallery, guys.  
+    Di sini lo bisa lihat vibes CyberCity dari berbagai angle — city lights, futuristic buildings, street view yang aesthetic banget.</p>
+
+    <div class="gallery">
+        <div class="card">
+            <img src="cybercitynight2.jpg">
+            <p>Night view CyberCity — neon lights everywhere. Very sci-fi, very futuristic.</p>
+        </div>
+
+        <div class="card">
+            <img src="cybercitystreet.jpg">
+            <p>Cyber street jam 9 malam — alive, glowing. Tempat nongkrong anak tech & creative.</p>
+        </div>
+
+        <div class="card">
+            <img src="cyberfuturistic.jpg">
+            <p>Gedung tinggi, clean & modern. Minimal tapi classy.</p>
+        </div>
+
+        <div class="card">
+            <img src="skylinecity.jpg">
+            <p>Skyline CyberCity malam hari — calm tapi tetap powerful. Chill vibes.</p>
+        </div>
+
+        <div class="card">
+            <img src="digitalcity.jpg">
+            <p>Bagian kota paling digital. LED, neon, glowing. Totally Gen Z energy.</p>
+        </div>
+
+        <div class="card">
+            <img src="tech.jpg">
+            <p>Tech zone — tempat semua innovation happens.</p>
+        </div>
+    </div>
+</div>
+
+<div class="clock-box neon-cyan-purple triggered glitch">
+    <div id="tanggal"></div>
+    <div id="jam"></div>
+    <div id="greet"></div>
+</div>
+
+<footer>
+    CopyRight Egi Noval Arianto — 251011700040 — 01SIFP001
+</footer>
+
+<script src="waktu.js"></script>
+
+<script>
+// HEADER SCROLL
+window.addEventListener('scroll', function(){
+    const header = document.getElementById('main-header');
+    if(window.scrollY > 30){
+        header.classList.add('scrolled');
+    } else{
+        header.classList.remove('scrolled');
+    }
+});
+
+// === FULLSCREEN LOADING + REVEAL CONTENT ===
+window.addEventListener('load', function(){
+  const loader = document.getElementById('loading-screen');
+  const warning = document.getElementById('fake-warning');
+  const content = document.querySelector('.container');
+  const trigger = document.getElementById('fullscreen-trigger');
+
+  // keep content hidden initially
+  content.style.display = 'none';
+
+  // simulate system boot + then show warning briefly + reveal
+  setTimeout(()=>{
+    loader.style.opacity = 0;
+    loader.style.transition = 'opacity .8s ease';
+
+    setTimeout(()=>{
+      loader.style.display='none';
+
+      // show warning briefly like a system alert
+      warning.style.display='block';
+      setTimeout(()=>{
+        warning.style.display='none';
+        content.style.display='block';
+        trigger.style.opacity=1;
+        setTimeout(()=>{trigger.style.opacity=0;},800);
+      },1800);
+
+    },820);
+  },2600);
+});
+</script>
+<script>
+// LED FULL SCREEN EXPLOSION
+function triggerFullScreenBomb(count=20){
+  const bomb = document.getElementById('bomb-effect');
+  for(let i=0;i<count;i++){
+    const circle = document.createElement('div');
+    circle.classList.add('bomb-circle');
+    circle.style.width = circle.style.height = (100 + Math.random()*200) + 'px';
+    circle.style.top = Math.random()*window.innerHeight + 'px';
+    circle.style.left = Math.random()*window.innerWidth + 'px';
+    circle.style.animationDelay = (Math.random()*0.5)+'s';
+    bomb.appendChild(circle);
+    setTimeout(()=>circle.remove(),2000); // bersihin setelah animasi
+  }
+}
+
+// trigger pas gallery muncul
+window.addEventListener('load', function(){
+  setTimeout(()=>{triggerFullScreenBomb();}, 4500); // pas warning ilang + content muncul
+});
+</script>
+<script>
+// Neon glow floating di tiap card
+document.querySelectorAll('.card').forEach(card => {
+  const glow = document.createElement('div');
+  glow.style.position = 'absolute';
+  glow.style.inset = '0';
+  glow.style.borderRadius = '12px';
+  glow.style.boxShadow = '0 0 30px rgba(255,0,255,0.6), 0 0 60px rgba(0,255,255,0.5)';
+  glow.style.pointerEvents = 'none';
+  glow.style.animation = 'floatGlow 3s ease-in-out infinite alternate';
+  card.appendChild(glow);
+});
+</script>
+<script>
+// Floating neon dust
+for(let i=0;i<50;i++){
+    const dust = document.createElement('div');
+    dust.classList.add('neon-dust');
+    dust.style.setProperty('--x', Math.random());
+    dust.style.setProperty('--y', Math.random());
+    dust.style.setProperty('--delay', Math.random()*5+'s');
+    dust.style.width = 2 + Math.random()*4 + 'px';
+    dust.style.height = 2 + Math.random()*4 + 'px';
+    document.body.appendChild(dust);
+}
+
+// Floating light streaks
+for(let i=0;i<20;i++){
+    const streak = document.createElement('div');
+    streak.classList.add('light-streak');
+    streak.style.left = Math.random()*100 + 'vw';
+    streak.style.top = -Math.random()*100 + 'vh';
+    streak.style.animationDuration = (8 + Math.random()*6) + 's';
+    document.body.appendChild(streak);
+}
+
+</script>
+</body>
